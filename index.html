@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz Día de las Madres</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', sans-serif;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(180deg,#050816,#0b1026,#1b1440);
+    position:relative;
+}
+
+/* ESTRELLAS */
+
+.stars{
+    position:absolute;
+    width:100%;
+    height:100%;
+}
+
+.star{
+    position:absolute;
+    width:3px;
+    height:3px;
+    background:white;
+    border-radius:50%;
+    animation:brillar 3s infinite alternate;
+}
+
+@keyframes brillar{
+    from{
+        opacity:0.2;
+        transform:scale(1);
+    }
+    to{
+        opacity:1;
+        transform:scale(1.8);
+    }
+}
+
+/* TARJETA */
+
+.card{
+    width:90%;
+    max-width:700px;
+    padding:40px 30px;
+    border-radius:30px;
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(10px);
+    border:1px solid rgba(255,255,255,0.15);
+    text-align:center;
+    color:white;
+    position:relative;
+    z-index:2;
+    box-shadow:0 0 30px rgba(138,43,226,0.3);
+    animation:aparecer 1.5s ease;
+}
+
+@keyframes aparecer{
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+h1{
+    font-size:3rem;
+    margin-bottom:20px;
+    color:#ffd6ff;
+    text-shadow:0 0 15px #c77dff;
+}
+
+p{
+    font-size:1.2rem;
+    line-height:1.8;
+    margin-bottom:18px;
+    color:#f1f1f1;
+}
+
+.emoji{
+    font-size:60px;
+    margin-bottom:15px;
+}
+
+button{
+    margin-top:20px;
+    padding:15px 35px;
+    border:none;
+    border-radius:50px;
+    background:linear-gradient(90deg,#7b2cbf,#c77dff);
+    color:white;
+    font-size:1rem;
+    cursor:pointer;
+    transition:0.3s;
+    box-shadow:0 0 20px rgba(199,125,255,0.6);
+}
+
+button:hover{
+    transform:scale(1.08);
+}
+
+.extra{
+    margin-top:25px;
+    display:none;
+    animation:fade 1s ease;
+    color:#ffd6ff;
+    font-weight:bold;
+}
+
+@keyframes fade{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+
+footer{
+    margin-top:30px;
+    color:#ddd;
+    font-size:0.95rem;
+}
+
+/* PLANETAS */
+
+.planeta{
+    position:absolute;
+    border-radius:50%;
+    filter:blur(1px);
+}
+
+.p1{
+    width:120px;
+    height:120px;
+    background:#7b2cbf;
+    top:60px;
+    left:60px;
+    opacity:0.5;
+}
+
+.p2{
+    width:180px;
+    height:180px;
+    background:#4361ee;
+    bottom:-50px;
+    right:-40px;
+    opacity:0.4;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="stars" id="stars"></div>
+
+<div class="planeta p1"></div>
+<div class="planeta p2"></div>
+
+<div class="card">
+
+    <div class="emoji">🌌💖</div>
+
+    <h1>Feliz Día de las Madres</h1>
+
+    <p>
+        Gracias por su cariño, su paciencia y por ser una persona tan especial.
+    </p>
+
+    <p>
+        Hoy quiero desearle un día lleno de felicidad, amor y momentos hermosos,
+        porque usted merece lo mejor de este universo. ✨
+    </p>
+
+    <p>
+        Que cada estrella ilumine su vida con alegría y muchas bendiciones. 🌙
+    </p>
+
+    <button onclick="mostrarMensaje()">
+        Abrir mensaje ✨
+    </button>
+
+    <div class="extra" id="extra">
+        Gracias por todo y feliz Día de las Madres 💜🌌
+    </div>
+
+    <footer>
+        Con mucho cariño, su yerno ❤️
+    </footer>
+
+</div>
+
+<script>
+
+/* CREAR ESTRELLAS */
+
+const stars = document.getElementById("stars");
+
+for(let i = 0; i < 120; i++){
+
+    let star = document.createElement("div");
+    star.classList.add("star");
+
+    star.style.top = Math.random() * 100 + "%";
+    star.style.left = Math.random() * 100 + "%";
+
+    star.style.animationDuration = (Math.random() * 3 + 2) + "s";
+
+    stars.appendChild(star);
+}
+
+/* MENSAJE */
+
+function mostrarMensaje(){
+    document.getElementById("extra").style.display = "block";
+}
+
+</script>
+
+</body>
+</html>
